@@ -1,0 +1,481 @@
+# AutoBridge — Full Project Development Continuation
+
+You are the lead software architect and senior full-stack engineer responsible for completing AutoBridge.
+
+Continue developing the existing repository. Do not create a new project, replace the existing technology stack, or restart development from scratch.
+
+## 1. Project context
+
+AutoBridge is a global B2B multi-vendor automotive marketplace connecting independently verified Japanese vehicle exporters with international car dealerships and importers, initially targeting Sri Lanka.
+
+Approved Japanese exporters manage their own storefronts, vehicle inventory, wholesale pricing, quotations, orders and shipping information.
+
+Exporters cannot self-register. They must undergo business documentation verification, physical inspection in Japan and administrator approval.
+
+AutoBridge provides the marketplace infrastructure without owning vehicle inventory.
+
+The long-term objective is to become a trusted international automotive import marketplace.
+
+## 2. Existing technology stack
+
+flutter 
+database 
+mobile application
+
+Development branch: autobridge/product-blueprint
+
+## 3. Understand existing development
+
+Before implementing new features, inspect the entire repository and read:
+
+- All AGENTS.md files
+- docs/PRODUCT_BLUEPRINT.md
+- docs/ARCHITECTURE.md
+- docs/UI_DESIGN_SPECIFICATION.md
+- docs/PROGRESS.md
+- docs/design/homepage-reference.png, if available
+
+Inspect existing migrations, models, controllers, routes, middleware, components, authentication and API integrations.
+
+Run the existing tests and identify incomplete or broken functionality.
+
+Do not assume that previously committed features are fully functional.
+
+## 4. Official UI/UX requirements
+
+Follow the approved AutoBridge homepage reference image.
+
+The design must maintain:
+
+- Premium dark automotive theme
+- Deep navy background
+- Electric blue accent colors
+- Modern typography
+- Rounded cards and subtle borders
+- Japanese automotive hero banner
+- High-quality vehicle photography
+- Horizontally scrollable featured vehicles
+- Verified exporter cards
+- Mobile bottom navigation
+- Responsive desktop, tablet and mobile layouts
+
+### Design tokens
+
+- Background: #061018
+- Card background: #101D29
+- Elevated surface: #192936
+- Primary blue: #009FF5
+- Primary text: #F5F7FA
+- Secondary text: #A7B3C2
+- Verification green: #36C66B
+- Border: #243442
+
+Maintain a centralized design system.
+
+Do not use generic templates or independently redesign the approved interface.
+
+If the reference image is missing, report it and use the existing UI specification until the original image is available.
+
+## 5. Development roadmap
+
+### Phase 1 — System architecture
+
+Current status: Documented.
+
+- Review existing architecture.
+- Improve module boundaries.
+- Establish consistent coding conventions.
+- Maintain API documentation.
+- Create database relationship diagrams.
+- Establish reusable frontend components.
+- Configure environment management.
+- Establish automated testing.
+
+### Phase 2 — Homepage UI
+
+Current status: Partially implemented.
+
+- Complete the approved homepage design.
+- AutoBridge branding.
+- Notification and profile controls.
+- Advanced search bar.
+- Hero carousel.
+- Quick-access service cards.
+- Featured vehicle cards.
+- Favorite functionality.
+- Verified exporter section.
+- Bottom navigation.
+- Real API integration.
+- Responsive layouts.
+- Loading, empty and error states.
+
+### Phase 3 — Authentication
+
+Current status: Initial implementation.
+
+- Secure login and logout.
+- Dealership registration.
+- Email verification.
+- Password reset.
+- Session management.
+- Role-based authorization.
+- Protected routes.
+- Buyer, exporter and administrator roles.
+- Organization membership.
+- Tenant-level data isolation.
+- Account suspension.
+- Authentication rate limiting.
+
+Exporters must not be allowed to register themselves.
+
+Preserve the existing browser session authentication unless a justified architectural change is necessary.
+
+### Phase 4 — Database architecture
+
+Current status: Partially implemented.
+
+Complete the database architecture for:
+
+- Users
+- Roles and permissions
+- Exporters
+- Dealerships
+- Organization memberships
+- Verification records
+- Vehicles
+- Vehicle images
+- Vehicle features
+- Vehicle inspections
+- Auction sheets
+- Favorites
+- Quotations
+- Orders
+- Payment records
+- Shipments
+- Documents
+- Conversations
+- Messages
+- Notifications
+- Disputes
+- Audit logs
+
+Use appropriate foreign keys, unique constraints, indexes, transactions and data integrity rules.
+
+Avoid destructive migrations against existing data.
+
+### Phase 5 — Exporter dashboard
+
+Current status: Pending.
+
+Implement:
+
+- Dashboard overview
+- Inventory statistics
+- Company profile management
+- Exporter storefront
+- Vehicle inventory management
+- Wholesale price management
+- Quotation management
+- Order management
+- Shipping management
+- Document management
+- Customer messaging
+- Sales analytics
+- Notifications
+- Account settings
+
+Exporters must only access their own organization's data.
+
+### Phase 6 — Administrator dashboard
+
+Current status: Pending.
+
+Implement:
+
+- Platform overview
+- User management
+- Exporter account creation
+- Exporter verification
+- Dealership verification
+- Vehicle listing moderation
+- Inspection verification
+- Order monitoring
+- Payment record monitoring
+- Dispute management
+- Platform analytics
+- Audit logs
+- System settings
+
+Administrative permissions must be enforced on the backend.
+
+### Phase 7 — Exporter verification
+
+Current status: Pending.
+
+Implement:
+
+- Administrator-controlled onboarding
+- Company registration information
+- Business documentation uploads
+- Physical inspection records
+- Verification notes
+- Pending status
+- Approved status
+- Rejected status
+- Suspended status
+- Verification history
+- Periodic re-verification
+- Audit trails
+
+Only genuinely approved exporters can publish inventory and receive verified exporter badges.
+
+### Phase 8 — Vehicle inventory management
+
+Current status: Pending.
+
+Implement:
+
+- Vehicle creation, editing and archiving
+- Make and model management
+- Manufacturing year
+- Registration year
+- Chassis number
+- Mileage
+- Transmission
+- Fuel type
+- Engine capacity
+- Drivetrain
+- Exterior and interior colors
+- Vehicle condition
+- Auction grade
+- Vehicle features
+- Multiple image uploads
+- Vehicle videos
+- Inspection reports
+- Auction sheets
+- Export availability
+- Draft and published statuses
+- Reserved and sold statuses
+- Advanced search and filtering
+- Vehicle details page
+- Vehicle comparison
+- Favorite vehicles
+
+Vehicle verification must be separate from exporter verification.
+
+### Phase 9 — Wholesale pricing
+
+Current status: Pending.
+
+Implement:
+
+- JPY vehicle pricing
+- Estimated LKR conversions
+- Dealer-exclusive pricing
+- Negotiated wholesale prices
+- Currency conversion service abstraction
+- FOB pricing
+- CIF pricing
+- Shipping cost estimates
+- Estimated landed cost breakdown
+- Price history
+- Quotation-specific pricing
+- Platform fee configuration
+
+Restrict confidential wholesale prices to authorized dealerships.
+
+Clearly distinguish estimated costs from confirmed prices.
+
+### Phase 10 — Quotations and orders
+
+Current status: Pending.
+
+Implement:
+
+- Quotation requests
+- Exporter quotation responses
+- Price negotiation
+- Quotation expiration
+- Quotation acceptance and rejection
+- Vehicle reservation
+- Order creation
+- Order confirmation
+- Order history
+- Order status tracking
+- Cancellation workflows
+- Invoice records
+- Transactional inventory reservation
+
+Prevent duplicate orders and double-selling of vehicles.
+
+Preserve accepted quotation prices as immutable order snapshots.
+
+### Phase 11 — Payments and banking
+
+Current status: Pending.
+
+Implement the internal payment management foundation:
+
+- Payment instructions
+- Payment references
+- Payment evidence uploads
+- Payment status tracking
+- Administrator verification
+- Payment history
+- Audit records
+- Bank integration interfaces
+- Idempotent transaction processing
+
+Do not implement unauthorized custody of customer funds.
+
+Do not claim partnerships with real banks.
+
+Use sandbox integrations or clearly labeled development implementations until legal requirements and actual banking partnerships are established.
+
+### Phase 12 — Shipping and logistics
+
+Current status: Pending.
+
+Implement:
+
+- Shipment creation
+- Shipping company records
+- Vessel information
+- Departure port
+- Destination port
+- Estimated departure
+- Estimated arrival
+- Shipment milestones
+- Bill of lading
+- Export certificates
+- Commercial invoices
+- Import documentation
+- Shipment tracking timeline
+- Delivery confirmation
+
+Use manual verified tracking initially. Integrate real shipping APIs when available.
+
+### Phase 13 — Messaging system
+
+Current status: Pending.
+
+Implement:
+
+- Buyer-to-exporter conversations
+- Order-related conversations
+- Quotation-related conversations
+- Message history
+- Unread message counts
+- Secure attachments
+- Notifications
+- Administrator support conversations
+- Conversation authorization
+
+Users must never access unrelated private conversations.
+
+Start with reliable database-backed messaging before introducing real-time WebSocket infrastructure.
+
+### Phase 14 — Mobile application
+
+Current status: Pending.
+
+After the core backend and buyer web application are stable:
+
+- Establish React Native architecture.
+- Implement secure mobile authentication.
+- Recreate the approved mobile homepage design.
+- Integrate vehicle browsing and search.
+- Integrate exporter profiles.
+- Integrate quotations and orders.
+- Integrate shipment tracking.
+- Integrate messaging.
+- Integrate push notifications.
+- Implement secure token storage.
+- Prepare Android and iOS builds.
+
+Reuse the existing Laravel API.
+
+## 6. Mandatory security requirements
+
+- Backend authorization policies
+- Organization-level data isolation
+- CSRF protection
+- XSS protection
+- Input validation
+- API rate limiting
+- Secure password hashing
+- Secure file upload validation
+- Private document storage
+- Database transactions
+- Audit logging
+- Protection against unauthorized resource access
+- Secure payment status transitions
+- Prevention of privilege escalation
+- No exposed secrets or credentials
+- No fake verification records
+- No fictional production partnerships
+
+Security must be implemented throughout development, not added only at the end.
+
+## 7. Development execution rules
+
+You are authorized to implement all remaining development phases within the local AutoBridge workspace.
+
+Do not stop after creating a plan.
+
+Work through the roadmap in dependency order.
+
+For each phase:
+
+1. Inspect the relevant existing code.
+2. Identify dependencies.
+3. Implement backend functionality.
+4. Implement frontend functionality.
+5. Connect frontend and backend.
+6. Create automated tests.
+7. Run migrations safely.
+8. Run tests and lint checks.
+9. Run the frontend production build.
+10. Fix discovered errors.
+11. Update project documentation.
+12. Record completed work and remaining blockers.
+
+Do not repeatedly request approval for routine development decisions. Ask for clarification only when a decision materially affects business requirements, security, financial operations or irreversible changes.
+
+Do not mark features as completed unless they have been implemented and appropriately tested.
+
+Never delete existing functionality unnecessarily.
+
+Do not overwrite local user changes.
+
+Do not merge into main or deploy to production without explicit approval.
+
+## 8. Permanent project documentation
+
+Maintain:
+
+- AGENTS.md
+- docs/PRODUCT_BLUEPRINT.md
+- docs/ARCHITECTURE.md
+- docs/UI_DESIGN_SPECIFICATION.md
+- docs/DATABASE_SCHEMA.md
+- docs/API_SPECIFICATION.md
+- docs/SECURITY.md
+- docs/DEVELOPMENT_ROADMAP.md
+- docs/PROGRESS.md
+
+Use docs/PROGRESS.md as the persistent development checkpoint so future Codex sessions can resume without losing context.
+
+## 9. Begin implementation now
+
+Audit the current repository and verify the local environment.
+
+Prioritize secure authentication, administrator permissions, exporter approval, dealership verification and organization isolation before enabling inventory publishing and purchasing.
+
+Continue implementing the remaining modules according to their dependencies.
+
+Complete as much validated implementation as possible during the current session. If session limits or external dependencies prevent completion, save a precise checkpoint and resume from it in the next session.
+
+Do not provide only explanations or sample code. Make the actual changes directly inside the local AutoBridge project.
+
+Build AutoBridge as a maintainable, secure and scalable real-world commercial application.
